@@ -24,7 +24,7 @@ main p{margin:0;text-align:center}
 .link a{position:absolute;inset:0;z-index:1;color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;cursor:none;touch-action:none;display:block}
 html[data-mode=plain] canvas,html[data-mode=plain] #cur{display:none}
-#cur{position:fixed;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;visibility:hidden;filter:drop-shadow(2px 3px 2px rgb(0 0 0/.3))}
+#cur{position:fixed;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;visibility:hidden;transform-origin:0 0;will-change:transform;filter:drop-shadow(2px 3px 2px rgb(0 0 0/.3))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -47,7 +47,7 @@ html[data-mode=plain] canvas,html[data-mode=plain] #cur{display:none}
       <path d="M-5-4.6C9-6.4 27-4.4 44 0L-3.5 1.2Z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" paint-order="stroke"/>
     </g>
   </defs>
-  <g id="sc"><use href="#half"/><use href="#half"/><circle r="1.6" fill="#fff"/></g>
+  <g id="sc" transform="translate(-44 0)"><use href="#half"/><use href="#half"/><circle r="1.6" fill="#fff"/></g>
 </svg>
 
 <script type="x-wgsl" id="COMMON">
@@ -659,6 +659,7 @@ canvas.addEventListener('pointermove', e => {
     }
   }
   inside = true; lastMove = performance.now(); idle = Math.min(idle, 0);
+  placeCursor();
 });
 const release = e => {
   if (!dragging) return;
@@ -683,7 +684,7 @@ addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout((
 function update(dt) {
   if (performance.now() - lastMove > 80) speed *= Math.exp(-10 * dt);
   let d = Math.atan2(dirY, dirX) - ang; d -= Math.round(d / (2 * Math.PI)) * 2 * Math.PI;
-  ang += d * (1 - Math.exp(-14 * dt));
+  ang += d * (1 - Math.exp(-20 * dt));
   if (queue.length) {
     for (const s of queue) cutSegment(...s);
     travel += queue.length * H; queue.length = 0; shear();
@@ -713,13 +714,22 @@ function update(dt) {
   energy *= Math.exp(-5 * dt);
   curEl(inside);
 }
-let shown = null;
+let shown = null, openShown = null;
+/* Position and angle go on the element's CSS transform, which the compositor applies without repainting the SVG
+   or its drop-shadow; it is also written straight from pointermove, so the cursor never waits for the cloth frame. */
+function placeCursor() {
+  cursorEl.style.transform = 'translate(' + px + 'px,' + py + 'px) rotate(' + ang + 'rad) scale(0.55)';
+}
 function curEl(v) {
   if (v !== shown) { cursorEl.style.visibility = v ? 'visible' : 'hidden'; shown = v; }
   if (!v) return;
-  sc.setAttribute('transform', 'translate(' + px + ' ' + py + ') rotate(' + ang * 180 / Math.PI + ') scale(0.55) translate(-44 0)');
-  bladeA.setAttribute('transform', 'rotate(' + -open + ')');
-  bladeB.setAttribute('transform', 'scale(1 -1) rotate(' + -open + ')');
+  placeCursor();
+  const o = Math.round(open * 10) / 10;
+  if (o !== openShown) {
+    openShown = o;
+    bladeA.setAttribute('transform', 'rotate(' + -o + ')');
+    bladeB.setAttribute('transform', 'scale(1 -1) rotate(' + -o + ')');
+  }
 }
 
 /* ---------------- frame ---------------- */
