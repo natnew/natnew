@@ -11,56 +11,14 @@
 
 I design and evaluate advanced AI systems for scientific reasoning, experimentation, and decision-making in complex, high-uncertainty research and engineering environments.
 
-## Selected Work
+### Prompting AI
 
-<table>
-  <thead>
-    <tr>
-      <th>Project</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>AI Security and Safety Triage</td>
-      <td>Production-grade AI security and safety triage systems for structured review, risk analysis, and operational follow-through.</td>
-    </tr>
-    <tr>
-      <td>Autonomous Research Design</td>
-      <td>Autonomous research design systems that transform hypotheses into rigorous, preregistration-ready study protocols.</td>
-    </tr>
-    <tr>
-      <td>Multimodal Narrative Pipelines</td>
-      <td>Interleaved multimodal pipelines that turn spoken narratives into coherent visual and cinematic artefacts.</td>
-    </tr>
-    <tr>
-      <td>AI Incident Response</td>
-      <td>AI incident-response platforms for outage investigation, runbook retrieval, root-cause analysis, remediation support, and postmortem drafting.</td>
-    </tr>
-    <tr>
-      <td>Healthcare Agent Interoperability</td>
-      <td>Interoperable healthcare agent systems spanning clinical workflows, protocol exchange, and standards-based integration.</td>
-    </tr>
-    <tr>
-      <td>Reasoning Optimisation Systems</td>
-      <td>Closed-loop reasoning optimisation systems that diagnose, repair, and enforce structured problem-solving behaviour in language models.</td>
-    </tr>
-    <tr>
-      <td>Cognitive Benchmarking</td>
-      <td>Task-driven cognitive benchmarks that isolate reasoning capabilities, failure modes, and adaptation under controlled conditions.</td>
-    </tr>
-    <tr>
-      <td>Urban Intelligence Systems</td>
-      <td>Location-aware urban intelligence systems that model places, movement, and real-world context for decision support and experience design.</td>
-    </tr>
-  </tbody>
-</table>
+<details open>
+  <summary>Prompt Engineering AI</summary>
 
-<p>
-  <img src="static/agentic-engineering.png" width="120" align="left" hspace="12" alt="Prompt Engineering AI, Third Edition cover" />
-  My book, Prompt Engineering AI, was among the earlier books published on prompt engineering in early 2023. Now evolved into its third edition as Agentic Engineering, it reflects the field’s progression from prompting alone to the design, evaluation, testing, and orchestration of AI agents in real-world systems — spanning context engineering, spec-driven development, skills- and CLI-based operating models, and production-aware agentic workflows.
-</p>
-<br clear="left" />
+<img src="static/agentic-engineering.png" width="120" align="left" hspace="12" alt="Prompt Engineering AI, Third Edition cover" /> My book, Prompt Engineering AI, was among the earlier books published on prompt engineering in early 2023. Now evolved into its third edition as Agentic Engineering, it reflects the field’s progression from prompting alone to the design, evaluation, testing, and orchestration of AI agents in real-world systems — spanning context engineering, spec-driven development, skills- and CLI-based operating models, and production-aware agentic workflows.
+
+</details>
 
 ---
 
